@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7435a8">
+  <meta name="description" content="A purple BTS and ARMY calendar for 2027.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>The Purple Year 2027 ✨</title>
+</head>
+<body>
+  <header class="site-header">
+    <h1>✧ THE PURPLE YEAR ✧</h1>
+    <p>2027 · BTS × ARMY</p>
+    <div class="tagline">💜 A YEAR FULL OF MAGIC 💜</div>
+  </header>
+
+  <main class="app">
+    <section class="month-card" id="monthCard" aria-label="Monthly calendar">
+      <div class="month-heading">
+        <div class="year-label">T W E N T Y  T W E N T Y  S E V E N</div>
+        <h2 id="monthName">January</h2>
+      </div>
+      <div class="member-panel">
+        <h3 id="memberName"></h3>
+        <p id="memberNote"></p>
+      </div>
+      <div class="calendar" id="calendar" aria-label="Calendar dates"></div>
+      <p class="legend">✨ GOLDEN DATES = BTS SPECIAL DAYS ✨</p>
+      <div class="note" id="monthNote" aria-live="polite"></div>
+    </section>
+
+    <nav class="month-controls" aria-label="Month navigation">
+      <button id="prevMonth" type="button">❮ PREV</button>
+      <span id="counter" class="counter">1 / 12</span>
+      <button id="nextMonth" type="button">NEXT ❯</button>
+    </nav>
+    <div class="dots" id="dots" aria-label="Choose month"></div>
+
+    <section class="event-panel">
+      <h2 id="selectedDateTitle">Choose a date 💜</h2>
+      <p id="selectedDateInfo">Tap any date in the calendar to see its events or add your own.</p>
+      <div class="event-actions">
+        <button id="addEventBtn" type="button" disabled>＋ Add event</button>
+        <button id="reminderBtn" type="button" disabled>🔔 Set reminder</button>
+      </div>
+      <div id="eventList" class="event-list"></div>
+    </section>
+
+    <section class="help-panel">
+      <h2>How reminders work</h2>
+      <p>Allow notifications when asked. Reminders can alert you while this app is open. For reliable reminders when the app is closed, your browser/device must support scheduled notifications; this simple offline project cannot guarantee background alerts.</p>
+      <p id="todayStatus" class="today-status"></p>
+    </section>
+  </main>
+
+  <footer>SEVEN STARS · ONE UNIVERSE<br><br>BORahae FOREVER 💜</footer>
+
+  <dialog id="eventDialog">
+    <form id="eventForm" method="dialog">
+      <h2 id="dialogTitle">Add an event</h2>
+      <label>Event title
+        <input id="eventTitle" maxlength="70" required placeholder="e.g. BTS listening party">
+      </label>
+      <label>Event details
+        <textarea id="eventText" rows="3" maxlength="300" placeholder="Add a little note..."></textarea>
+      </label>
+      <label class="reminder-choice">
+        <input id="eventReminder" type="checkbox"> Remind me on this date
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancelDialog" class="secondary">Cancel</button>
+        <button type="submit">Save event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./js/events.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
